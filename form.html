@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PEECKA CIS Arts Fest 2025-26 Registration</title>
+    <title>PEEKAY CICS FINE ARTS Fest 2025-26 Registration</title>
     <style>
         /* Basic CSS (same as before) */
         body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
@@ -69,7 +69,7 @@
             ⚠️ **RULES:** You can select a **maximum of 10 events total** (combined On-Stage and Off-Stage), and a **maximum of 6 Off-Stage** events.
         </p>
 
-        <form action="/submit_registration" method="POST" id="registrationForm">
+        <form action="https://fineartsreg.onrender.com/register" method="POST" id="registrationForm">
             
             <div class="section-header"><h2>👤 Personal Details (Required)</h2></div>
             
@@ -174,7 +174,7 @@
                 <label><input type="checkbox" name="onStageEvents" class="event-checkbox" value="Kolakali"> Kolakali</label>
                 <label><input type="checkbox" name="onStageEvents" class="event-checkbox" value="Daffmuttu"> Daffmuttu</label>
                 <label><input type="checkbox" name="onStageEvents" class="event-checkbox" value="Arabanamuttu"> Arabanamuttu</label>
-                <label><input type="checkbox" name="onStageEvents" value="Vattappattu"> Vattappattu</label>
+                <label><input type="checkbox" name="onStageEvents" class="event-checkbox" value="Vattappattu"> Vattappattu</label>
                 <label><input type="checkbox" name="onStageEvents" class="event-checkbox" value="Parichamuttukali"> Parichamuttukali</label>
                 <label><input type="checkbox" name="onStageEvents" class="event-checkbox" value="Panchavadyam"> Panchavadyam</label>
                 <label><input type="checkbox" name="onStageEvents" class="event-checkbox" value="Chendamelam"> Chendamelam</label>
@@ -303,21 +303,5 @@
         // Run once on load to initialize status
         enforceDualLimits();
     </script>
-    ```
-
----
-
-## 2. 🚀 Key Improvements
-
-The fix is primarily within the `change` event listener:
-
-1.  **Immediate Reversion:** I added a safety check right at the beginning of the listener to immediately set the `target.checked = false` if the click would push the count over the limit (either total or Off-Stage). This is the fastest way to stop the selection.
-
-2.  **Unified Enforcement Call:** After the immediate reversion check, the code calls `enforceDualLimits()`. This function now executes the following steps **every time a checkbox changes state**:
-    * **Enables All** (to start clean).
-    * **Checks Total Limit (10)**, and if hit, disables **ALL unchecked items** (including Vattappattu and all others).
-    * **Checks Off-Stage Limit (6)**, and if hit, disables only the **unchecked Off-Stage items** (as long as the total limit hasn't already locked everything).
-
-This structure ensures that the total limit lockout (which disables everything) is always run correctly, preventing Vattappattu or any other unchecked event from being selectable if the 10-event max has already been reached.
     </body>
 </html>
